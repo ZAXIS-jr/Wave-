@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#8e24aa">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Wave</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="bubbles"></div>
+
+<div id="auth">
+  <h2>Wave</h2>
+  <div class="tabs">
+    <button id="tLogin" class="chip active" onclick="mode('login')">Log in</button>
+    <button id="tSign" class="chip" onclick="mode('signup')">Sign up</button>
+  </div>
+  <input id="aName" placeholder="Your name">
+  <div class="phoneRow">
+    <input id="aCc" list="ccs" placeholder="+233" inputmode="tel">
+    <input id="aPh" placeholder="Phone number" inputmode="tel">
+  </div>
+  <datalist id="ccs">
+    <option value="+233"><option value="+234"><option value="+254"><option value="+255">
+    <option value="+256"><option value="+27"><option value="+1"><option value="+44">
+    <option value="+91"><option value="+971"><option value="+86"><option value="+20">
+  </datalist>
+  <input id="aEm" type="email" placeholder="Email">
+  <input id="aPw" type="password" placeholder="Password">
+  <div id="err"></div>
+  <button id="aGo" onclick="submitAuth()">Log in</button>
+</div>
+
+<div id="app">
+  <div id="top">
+    <span>Wave</span>
+    <button id="menuBtn" onclick="toggleMenu()">&#8942;</button>
+  </div>
+  <div id="menu">
+    <button onclick="openSettings()">Settings</button>
+    <button onclick="logout()">Log out</button>
+  </div>
+  <div id="tabs">
+    <button id="tabChats" class="chip active" onclick="showTab('chats')">Chats<span id="tabBadge"></span></button>
+    <button id="tabContacts" class="chip" onclick="showTab('contacts')">Contacts</button>
+  </div>
+
+  <div id="chatsView" class="screen on">
+    <div id="chatList"></div>
+    <div id="emptyChats" class="empty">No chats yet. Open the Contacts tab to add people and start chatting.</div>
+  </div>
+
+  <div id="contactsView" class="screen">
+    <div class="cbtns"><button onclick="pickContacts()">Add from phone contacts</button></div>
+    <div class="addnum">
+      <input id="nCc" placeholder="+233" inputmode="tel">
+      <input id="nPh" placeholder="Phone number" inputmode="tel">
+      <button onclick="addNumber()">Add</button>
+    </div>
+    <div id="cNote"></div>
+    <input id="search" placeholder="Search contacts">
+    <div id="contactList"></div>
+    <div id="emptyContacts" class="empty">No contacts yet. Tap "Add from phone contacts" or add a number.</div>
+  </div>
+
+  <div id="convView" class="screen">
+    <div id="convTop">
+      <button onclick="back()">&#8592;</button>
+      <div id="convInfo">
+        <div id="convName"></div>
+        <div id="title"></div>
+      </div>
+      <div id="callbar">
+        <button onclick="startCall(false)">Audio</button>
+        <button onclick="startCall(true)">Video</button>
+      </div>
+    </div>
+    <div id="m"></div>
+    <div id="f">
+      <input id="t" placeholder="Type a message">
+      <button onclick="sendMsg()">Send</button>
+    </div>
+  </div>
+
+  <div id="settingsView" class="screen">
+    <div class="subtop">
+      <button onclick="back()">&#8592;</button>
+      <span>Settings</span>
+    </div>
+    <div class="setbody">
+      <h3>Profile</h3>
+      <div class="setrow"><span>Name</span><b id="setName"></b></div>
+      <div class="setrow"><span>Phone</span><b id="setPhone"></b></div>
+      <h3>Appearance</h3>
+      <label>Background
+        <select id="cTheme">
+          <option value="light">Light</option>
+          <option value="dark">Dark</option>
+          <option value="blue">Blue liquid</option>
+          <option value="purple">Purple liquid</option>
+          <option value="white">White liquid</option>
+          <option value="forest">Forest</option>
+        </select>
+      </label>
+      <label>Font
+        <select id="cFont">
+          <option value="baskerville">Baskerville</option>
+          <option value="microsoft">Microsoft</option>
+          <option value="algerian">Algerian</option>
+          <option value="scovia">Scovia</option>
+        </select>
+      </label>
+      <label>Text size
+        <div class="row">
+          <button onclick="sz(-2)">A-</button>
+          <span id="szv"></span>
+          <button onclick="sz(2)">A+</button>
+        </div>
+      </label>
+      <h3>Account</h3>
+      <button class="red" onclick="logout()">Log out</button>
+    </div>
+  </div>
+</div>
+
+<div id="incoming">
+  <div id="inName"></div>
+  <div id="inType"></div>
+  <div class="crow">
+    <button class="red" onclick="declineCall()">Decline</button>
+    <button class="green" onclick="answerCall()">Answer</button>
+  </div>
+</div>
+
+<div id="call">
+  <video id="remoteV" autoplay playsinline></video>
+  <video id="localV" autoplay playsinline muted></video>
+  <div id="cInfo">
+    <div id="cName"></div>
+    <div id="cStatus"></div>
+  </div>
+  <div id="cCtl">
+    <button id="btnMute" onclick="toggleMute()">Mute</button>
+    <button id="btnCam" onclick="toggleCam()">Camera off</button>
+    <button class="red" onclick="endCall(true)">End</button>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="app.js"></script>
+<script>
+if('serviceWorker' in navigator){
+  window.addEventListener('load',function(){
+    navigator.serviceWorker.register('sw.js').catch(function(){});
+  });
+}
+</script>
+</body>
+</html>
